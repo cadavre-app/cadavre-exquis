@@ -5,7 +5,8 @@
 # Expected item: a login whose username and password are the FTP account. The
 # host comes from the item's first URI or a custom field "host". A custom field "RESTIC_PASSWORD" holds the key of
 # the encrypted backup repository; if it is missing, it is generated here and
-# saved to the item. Secrets are never printed to the terminal: pipe the output
+# saved to the item. An optional field "HEARTBEAT_URL" is called after every
+# successful backup (monitoring). Secrets are never printed to the terminal: pipe the output
 # straight to the server.
 #
 # Requirements: Bitwarden CLI, jq, openssl.
@@ -54,3 +55,6 @@ echo "OFFSITE_FTP_PASS=$(q "$PASS")"
 echo "RESTIC_PASSWORD=$(q "$RESTIC_PASSWORD")"
 # Path of the repository below the FTP account's root.
 echo "OFFSITE_PATH=restic"
+# Optional: URL the nightly backup calls when it succeeds (monitoring heartbeat).
+HEARTBEAT_URL="$(field HEARTBEAT_URL)"
+[ -z "$HEARTBEAT_URL" ] || echo "HEARTBEAT_URL=$(q "$HEARTBEAT_URL")"

@@ -9,7 +9,16 @@
 #   APP_DIR     repository checkout with .env       (default: directory above this script)
 #   BACKUP_DIR  where dumps are stored              (default: /var/backups/cadavre-exquis)
 #   KEEP_DAYS   how many days of dumps to keep      (default: 14)
+#
+# If /etc/cadavre-exquis/offsite.env sets HEARTBEAT_URL, the script calls it after
+# a successful run and "<url>/fail" after a failed one, so a monitoring service
+# can alert when backups fail or stop running.
 set -euo pipefail
+
+OFFSITE_CONF="${OFFSITE_CONF:-/etc/cadavre-exquis/offsite.env}"
+HEARTBEAT_URL="$( [ -r "$OFFSITE_CONF" ] && (. "$OFFSITE_CONF"; printf '%s' "${HEARTBEAT_URL:-}") || true)"
+heartbeat() { [ -z "$HEARTBEAT_URL" ] || curl -fsS -m 15 --retry 3 -o /dev/null "$HEARTBEAT_URL$1" || true; }
+trap 'heartbeat /fail' ERR
 
 APP_DIR="${APP_DIR:-$(cd "$(dirname "$0")/.." && pwd)}"
 BACKUP_DIR="${BACKUP_DIR:-/var/backups/cadavre-exquis}"
@@ -38,3 +47,5 @@ echo "Backup written: $target ($(du -h "$target" | cut -f1)); $(find "$BACKUP_DI
 
 # Encrypted copy off the server (only when /etc/cadavre-exquis/offsite.env exists).
 "$APP_DIR/scripts/offsite-backup.sh" backup "$target"
+
+heartbeat ''
