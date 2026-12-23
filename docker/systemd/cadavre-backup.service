@@ -1,0 +1,14 @@
+# Daily database backup for cadavre-exquis. Install: see README, "Backups".
+[Unit]
+Description=cadavre-exquis database backup (pg_dump)
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+Environment=APP_DIR=/opt/cadavre-exquis
+Environment=BACKUP_DIR=/var/backups/cadavre-exquis
+Environment=KEEP_DAYS=14
+ExecStart=/opt/cadavre-exquis/scripts/backup-db.sh
+Nice=10
+IOSchedulingClass=idle

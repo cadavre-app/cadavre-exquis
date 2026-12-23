@@ -1,0 +1,19 @@
+node_modules/
+dist/
+data/
+.env
+*.log
+.DS_Store
+coverage/
+
+# Personal secret-management helper (Bitwarden, hosting details)
+scripts/secrets/bw-create.sh
+
+# Kept local, not published: AI assistant notes, operator-specific hosting
+# details, internal product notes and design-tool sources.
+CLAUDE.md
+docs/adr/0016-pilot-hosting-email-and-backups.md
+docs/de/market-research.md
+docs/de/name-trademark-domains.md
+design/wireframes/*.dc.html
+design/wireframes/canvas.json
