@@ -116,7 +116,7 @@ sudo cat /var/backups/cadavre-exquis/cadavre-<timestamp>.dump \
 $C start app
 ```
 
-Copy the dumps off the server as well. [`scripts/offsite-backup.sh`](scripts/offsite-backup.sh) does this after every dump when `/etc/cadavre-exquis/offsite.env` exists: it stores the dump encrypted in a [restic](https://restic.net) repository on an FTPS server (14 daily and 8 weekly states). The settings come from the password manager via [`scripts/secrets/bw-offsite.sh`](scripts/secrets/bw-offsite.sh). Restore with `offsite-backup.sh restic restore latest --target <dir>`.
+Copy the dumps off the server as well. [`scripts/offsite-backup.sh`](scripts/offsite-backup.sh) can do this after every dump: it stores the dump encrypted in a [restic](https://restic.net) repository; see the comments in the script.
 
 Social login (Google, Apple, Microsoft, Facebook) is implemented and appears once credentials are configured; it has not been tested against the real providers yet.
 
